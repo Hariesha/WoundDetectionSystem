@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.bootcss.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://cdn.bootcss.com/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdn.bootcss.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <title>Wound Analysis</title>
+</head>
+<body>
+{% if message %}
+<script>alert("{{message}}");</script>
+{% endif %}
+<div class="container">
+    <h1 align="center" style="font-family: Verdana;margin-top:10px;margin-bottom:10px;"><b><a href="{{ url_for('aboutus') }}"> Surgical Wound Assessment System</a></b></h1><hr>
+    <div class="row">
+        <div class="col-lg-4">
+            <form action="" method="post" enctype="multipart/form-data" >
+                <h4 style="margin-top: 30%;margin-bottom:10%;">Select/Capture Wound image:</h4>
+                <div class="input-group">
+                    <div class="custom-file">
+                        <input type="file"  accept=".jpg,.jpeg,.png" class="custom-file-input" id="inputGroupFile01"
+                          aria-describedby="inputGroupFileAddon01" name="woundpic" required>
+                        <label class="custom-file-label" for="inputGroupFile01">Choose file</label>
+                      </div>
+                </div>
+                <button type="submit" name="form1" id="form1" class="btn btn-success mt-4" style="padding: 10px 100px;">Submit</button>
+            </form>
+        </div>
+        <div class="col-lg-8">
+            <form action="" name="theForm" id="theForm" method="post" enctype="multipart/form-data" >
+                <input type="text" name="imagepath" id="imagepath" hidden required>
+                <img src="{{ url_for('video_feed') }}" width='720' height="480" class="form-control">
+                <button id="captureimage" name="captureimage" onclick="myfunction()" class=" btn btn-success form-control mt-2">Capture image</button>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+function myfunction(e){
+    $.ajax({
+        url: '/captureimage',
+        success: function (data) {
+            if(data!=''){
+            console.log(data);
+                $('#imagepath').val(data);
+                document.getElementById('theForm').submit();
+            }
+        },
+    });
+}
+</script>
+</body>
+</html>

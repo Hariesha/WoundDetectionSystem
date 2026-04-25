@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.bootcss.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://cdn.bootcss.com/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdn.bootcss.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <title>About us</title>
+</head>
+<body>
+<style>
+body
+{
+  background:url('https://s-media-cache-ak0.pinimg.com/736x/f4/ac/6a/f4ac6aac3afb587f6cae04155656fca3.jpg');
+  font-family: Verdana;
+}
+</style>
+<div class="container">
+    <h1 align="center" style="font-family: Verdana;margin-top:10px;margin-bottom:10px;"><a style="font-size:25px;" href="{{ url_for('.index') }}"><-Home </a><b>Surgical Wound Assessment System</b></h1><hr>
+    <h1 align="center">About Us</h1><hr>
+    <div class="row">
+        <div class="col-lg-4">
+            <img src="https://i.ibb.co/cgrnNv9/doctor.jpg" alt="doctor" border="0" height="100%" width="100%">
+        </div>
+        <div class="col-lg-8">
+            <span>
+                The importance of effective surgical wound care
+                 cannot never be underestimated. Poorly managing surgical
+                wounds may cause many serious complications. Thus, it raises
+                the necessity to develop a patient-friendly self-care system which
+                can help both patients and medical professionals to ensure the
+                state of the surgical wounds without any special medical equipment. In this paper, a surgical wound assessment system for
+                self-care is proposed. The proposed system is designed to enable
+                patients capture surgical wound images of themselves by using
+                a mobile device and upload these images for analysis. Combining
+                image-processing and machine-learning techniques, the proposed
+                method is composed of four phases. First, images are segmented
+                into superpixels where each superpixel contains the pixels in the
+                similar color distribution. Second, these superpixels corresponding to the skin are identified and the area of connected skin
+                superpixels is derived. Third, surgical wounds will be extracted
+                from this area based on the observation of the texture difference
+                between skin and wounds. Lastly, state and symptoms of surgical wound will be assessed. Extensive experimental results are
+                conducted. With the proposed method, more than 90% state
+                assessment results are correct and more than 91% symptom
+                assessment results consistent with the actual diagnosis. Moreover,
+                case studies are provided to show the advantage and limitation
+                of this system. These results show that this system could perform
+                well in the practical self-care scenario
+            </span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
